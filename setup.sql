@@ -65,7 +65,7 @@ DROP SECRET tb_dbt_git_secret;
 create or replace secret dbt_schulung_db.integrations.tb_dbt_git_secret_lukas
   type = password
   username = 'lukas.weinmann@axa.de'
-  password = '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';
+  password = 'blabla';
 
 use  dbt_schulung_db.integrations;
 DROP API INTEGRATION tb_dbt_git_api_integration;

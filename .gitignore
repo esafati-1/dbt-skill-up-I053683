@@ -1,0 +1,4 @@
+# Ignore dbt artifacts
+dbtschulung/target/
+dbtschulung/dbt_modules/
+dbtschulung/logs/
