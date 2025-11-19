@@ -1,0 +1,9 @@
+dbtschulung:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: DBT_SCHULUNG_ROLE
+      warehouse: DBT_SCHULUNG_WH
+      database: DBT_SCHULUNG_DB
+      schema: DBT_SCHULUNG

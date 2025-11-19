@@ -1,0 +1,20 @@
+name: dbtschulung
+version: 1.0.0
+config-version: 2
+profile: dbtschulung
+model-paths:
+  - models
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+snapshot-paths:
+  - snapshots
+
+models:
+  dbtschulung:
+    +materialized: view
