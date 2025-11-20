@@ -10,7 +10,7 @@ select
   l_returnflag                              as return_flag,
   l_linestatus                               as line_status,
   /* umsatz nach rabatt (ohne steuer) */
-  (cast(l_extendedprice as number(18,2)) * (1 - cast(l_discount as number(9,4)))) as final_price
+  {{ calculate_final_price('l_extendedprice','l_discount') }} as final_price
 from {{ ref('stg_lineitem') }}
 where l_orderkey is not null
   and l_extendedprice is not null
