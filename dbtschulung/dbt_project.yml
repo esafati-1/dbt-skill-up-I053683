@@ -1,7 +1,7 @@
 name: dbtschulung
 version: 1.0.0
 config-version: 2
-profile: dbtschulung
+profile: dbtschulung_profile
 model-paths:
   - models
 analysis-paths:
@@ -17,4 +17,4 @@ snapshot-paths:
 
 models:
   dbtschulung:
-    +materialized: view
+    +materialized: table

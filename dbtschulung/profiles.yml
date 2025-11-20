@@ -1,4 +1,4 @@
-dbtschulung:
+dbtschulung_profile:
   target: dev
   outputs:
     dev:

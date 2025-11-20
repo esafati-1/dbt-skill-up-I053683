@@ -84,3 +84,10 @@ grant usage on secret tb_dbt_git_secret_lukas to role dbt_schulung_role;
 SHOW GIT REPOSITORIES;
 
 DESCRIBE GIT REPOSITORY;
+
+
+SELECT * FROM DBT_SCHULUNG_DB.STAGING;
+
+
+
+DROP DATABASE DBT_SCHULUNG_GOLD;

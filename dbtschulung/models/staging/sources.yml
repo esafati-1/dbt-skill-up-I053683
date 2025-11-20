@@ -1,0 +1,34 @@
+#Wir beschreiben hier unsere Quelltabellen
+# -name beschreibt den Namen mit dem dbt auf die Source referenziert
+#Sources sind der Ausgangspunkt für unsere Linage abgebilded im DAG
+sources:
+#Als erstes müssen wir ein Source Namen definieren
+#Wir nennen unsere Source raw_data
+#Die description ist Optional
+#Pflegen wir sie hier, dann taucht sie später in unserer dbt docs auf
+      - name: raw_data
+        description: 'Daten aus dem Horizon Catalog'
+        database: snowflake_sample_data  
+        schema: tpch_sf100
+#Definieren wir die gewünschten Tables
+#Die Descriptions tauchen später in den dbt docs auf
+        tables:
+        - name: lineitem
+        - name: orders
+          description: 'Wir können hier den Table order Beschreiben'
+#Wir können direkt noch eine Beschreibung auf Column Ebene hinzufügen
+#Wenn wir schon wissen, dass es der PK ist, dann können wir mit OOTB-Tests
+#unsere Erwartung prüfen not_null, unique ...
+        - name: customer
+          columns: 
+          - name: c_custkey
+            description: 'PK'
+            data_tests:
+              - not_null
+              - unique
+        - name: nation
+        - name: part
+        - name: partsupp
+        - name: region
+        - name: supplier
+        
