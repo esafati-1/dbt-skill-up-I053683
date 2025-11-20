@@ -1,5 +1,5 @@
 
-SELECT
+select
   li.order_id,
   li.line_number,
   o.order_date,
@@ -11,6 +11,6 @@ SELECT
   li.discount,
   li.tax,
   li.final_price
-FROM {{ ref('silver_lineitem') }} li
-JOIN {{ ref('silver_orders') }}   o  ON o.order_id = li.order_id
-JOIN {{ ref('silver_customer') }}        dc ON dc.customer_id = o.customer_id
+from {{ ref('silver_lineitem') }} li
+join {{ ref('silver_orders') }}   o  on o.order_id = li.order_id
+join {{ ref('silver_customer') }}        dc on dc.customer_id = o.customer_id

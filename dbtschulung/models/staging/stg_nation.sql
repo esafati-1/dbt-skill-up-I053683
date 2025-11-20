@@ -1,5 +1,5 @@
 select
 n_nationkey,
 n_name
-FROM
+from
 {{source('raw_data','nation')}}

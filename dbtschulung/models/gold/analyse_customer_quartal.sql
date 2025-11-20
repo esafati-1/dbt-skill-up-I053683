@@ -1,11 +1,12 @@
-SELECT
-  EXTRACT(YEAR    FROM f.order_date)   AS order_year,
-  EXTRACT(QUARTER FROM f.order_date)   AS order_quarter,
+
+select
+  extract(year    from f.order_date)   as order_year,
+  extract(quarter from f.order_date)   as order_quarter,
   d.mktsegment,
-  SUM(f.extended_price)                as total_extended_price, 
-  SUM(f.final_price)                   AS total_sales,
-  COUNT(*)                             AS line_count
-FROM {{ ref('f_sales_lineitem') }} f
-JOIN {{ ref('dim_customer') }} d
-  ON f.customer_sk = d.customer_sk
-GROUP BY 1, 2, 3
+  sum(f.extended_price)                as total_extended_price, 
+  sum(f.final_price)                   as total_sales,
+  count(*)                             as line_count
+from {{ ref('f_sales_lineitem') }} f
+join {{ ref('dim_customer') }} d
+  on f.customer_sk = d.customer_sk
+group by 1, 2, 3
