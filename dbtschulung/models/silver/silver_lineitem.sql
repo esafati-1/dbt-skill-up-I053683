@@ -1,6 +1,6 @@
 select
-  cast(l_orderkey as bigint)             as order_id,
-  cast(l_linenumber as int)              as line_number,
+{{ dbt_utils.generate_surrogate_key(['l_orderkey'])}} as order_sk,
+{{ dbt_utils.generate_surrogate_key(['l_linenumber'])}} as line_number,
   cast(l_extendedprice as number(18,2))  as extended_price,
   cast(l_discount     as number(9,4))    as discount,
   cast(l_tax          as number(9,4))    as tax,

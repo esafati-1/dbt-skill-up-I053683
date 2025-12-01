@@ -1,6 +1,6 @@
 select
-  cast(o_orderkey as bigint)         as order_id,
-  cast(o_custkey  as bigint)         as customer_id,
+{{ dbt_utils.generate_surrogate_key(['o_orderkey'])}} as order_sk,
+{{ dbt_utils.generate_surrogate_key(['o_custkey'])}}   as customer_sk,
   cast(o_totalprice as decimal(18,2)) as total_price,
   cast(o_orderdate as date)          as order_date,
   o_orderstatus                      as order_status,

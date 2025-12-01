@@ -1,34 +1,124 @@
-#Wir beschreiben hier unsere Quelltabellen
-# -name beschreibt den Namen mit dem dbt auf die Source referenziert
-#Sources sind der Ausgangspunkt für unsere Linage abgebilded im DAG
+version: 2
+
 sources:
-#Als erstes müssen wir ein Source Namen definieren
-#Wir nennen unsere Source raw_data
-#Die description ist Optional
-#Pflegen wir sie hier, dann taucht sie später in unserer dbt docs auf
-      - name: raw_data
-        description: 'Daten aus dem Horizon Catalog'
-        database: snowflake_sample_data  
-        schema: tpch_sf100
-#Definieren wir die gewünschten Tables
-#Die Descriptions tauchen später in den dbt docs auf
-        tables:
-        - name: lineitem
-        - name: orders
-          description: 'Wir können hier den Table order Beschreiben'
-#Wir können direkt noch eine Beschreibung auf Column Ebene hinzufügen
-#Wenn wir schon wissen, dass es der PK ist, dann können wir mit OOTB-Tests
-#unsere Erwartung prüfen not_null, unique ...
-        - name: customer
-          columns: 
+  - name: raw_data
+    description: 'Daten aus dem Horizon Catalog'
+    database: snowflake_sample_data
+    schema: tpch_sf100
+    tables:
+      - name: customer
+        description: 'Kundenstammdaten (TPCH)'
+        columns:
           - name: c_custkey
-            description: 'PK'
-            data_tests:
+            description: 'Primärschlüssel Kunde'
+            tests:
               - not_null
               - unique
-        - name: nation
-        - name: part
-        - name: partsupp
-        - name: region
-        - name: supplier
-        
+          - name: c_name
+            description: 'Name des Kunden'
+          - name: c_address
+            description: 'Adresse des Kunden'
+          - name: c_nationkey
+            description: 'Fremdschlüssel: Referenziert nation.n_nationkey'
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_data', 'nation')
+                  field: n_nationkey
+          - name: c_phone
+            description: 'Telefonnummer des Kunden'
+          - name: c_acctbal
+            description: 'Kontostand des Kunden (Account Balance)'
+          - name: c_mktsegment
+            description: 'Marketing-Segment des Kunden'
+          - name: c_comment
+            description: 'Freitext-Kommentar zum Kunden'
+
+      - name: orders
+        description: 'Aufträge/Bestellungen pro Kunde'
+        columns:
+          - name: o_orderkey
+            description: 'Primärschlüssel Auftrag'
+            tests:
+              - not_null
+              - unique
+          - name: o_custkey
+            description: 'Fremdschlüssel: Referenziert customer.c_custkey'
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_data', 'customer')
+                  field: c_custkey
+          - name: o_orderstatus
+            description: 'Bestellstatus (z. B. F, O, P)'
+          - name: o_totalprice
+            description: 'Gesamtpreis der Bestellung'
+          - name: o_orderdate
+            description: 'Bestelldatum'
+          - name: o_orderpriority
+            description: 'Priorität der Bestellung'
+          - name: o_clerk
+            description: 'Sachbearbeiter (Clerk) der Bestellung'
+          - name: o_shippriority
+            description: 'Versand-Priorität'
+          - name: o_comment
+            description: 'Freitext-Kommentar zur Bestellung'
+
+      - name: lineitem
+        description: 'Positionen der Bestellungen (Order-Zeilen)'
+        columns:
+          - name: l_orderkey
+            description: 'Fremdschlüssel: Referenziert orders.o_orderkey'
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_data', 'orders')
+                  field: o_orderkey
+          - name: l_partkey
+            description: 'Fremdschlüssel: Referenziert part.p_partkey'
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_data', 'part')
+                  field: p_partkey
+          - name: l_suppkey
+            description: 'Fremdschlüssel: Referenziert supplier.s_suppkey'
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw_data', 'supplier')
+                  field: s_suppkey
+          - name: l_linenumber
+            description: 'Positionsnummer innerhalb der Bestellung (beginnend bei 1)'
+            tests:
+              - not_null
+          - name: l_quantity
+            description: 'Bestellte Menge der Position'
+          - name: l_extendedprice
+            description: 'Listenpreis der Position (Menge × Einzelpreis) vor Rabatt und Steuer'
+          - name: l_discount
+            description: 'Rabatt in Prozent (0–1) auf die Position'
+          - name: l_tax
+            description: 'Steuersatz in Prozent (0–1) auf die Position'
+          - name: l_returnflag
+            description: 'Kennzeichen Rückgabe/Retourenstatus'
+          - name: l_linestatus
+            description: 'Status der Position (z. B. offen/abgeschlossen)'
+          - name: l_shipdate
+            description: 'Versanddatum'
+          - name: l_commitdate
+            description: 'Commit-Datum (Zusagefrist)'
+          - name: l_receiptdate
+            description: 'Wareneingangsdatum'
+          - name: l_shipinstruct
+            description: 'Versandanweisungen'
+          - name: l_shipmode
+            description: 'Versandart/Modus'
+          - name: l_comment
+            description: 'Freitext-Kommentar zur Position'
+
+      - name: nation
+      - name: part
+      - name: partsupp
+      - name: region
+      - name: supplier

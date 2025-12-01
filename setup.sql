@@ -35,10 +35,9 @@ select current_user();
 
 
 
-
+Use Role ACCOUNTADMIN;
 -- create network rule for external access integration
-
-create or replace network rule dbt_network_rule
+create or replace network rule dbt_network_rule_lukas
   mode = egress
   type = host_port
   -- minimal url allowlist that is required for dbt deps
@@ -49,8 +48,8 @@ create or replace network rule dbt_network_rule
 
 
 -- create external access integration for dbt access to external dbt package locations
-create or replace external access integration dbt_ext_access
-  allowed_network_rules = (dbt_network_rule)
+create or replace external access integration dbt_ext_access_lukas
+  allowed_network_rules = (dbt_network_rule_lukas)
   enabled = true;
 
 
@@ -80,6 +79,8 @@ show integrations;
 
 grant usage on integration tb_dbt_git_api_integration_lukas to role dbt_schulung_role;
 grant usage on secret tb_dbt_git_secret_lukas to role dbt_schulung_role;
+grant usage on network rule dbt_network_rule_lukas to role dbt_schulung_role;
+grant usage on integration dbt_ext_access_lukas to role dbt_schulung_role;
 
 SHOW GIT REPOSITORIES;
 

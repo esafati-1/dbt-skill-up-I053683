@@ -1,10 +1,9 @@
 select
-  customer_id as customer_sk,
-  customer_id as customer_nk,
+  customer_sk,
   customer_name,
   mktsegment,
   customer_phone,
   customer_acctbal,
-  nation_id   -- optional für spätere Erweiterungen (NATION-Dim)
+  nation_sk   -- optional für spätere Erweiterungen (NATION-Dim)
 from {{ ref('silver_customer') }}
 
