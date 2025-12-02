@@ -1,0 +1,1 @@
+select * from DBT_SCHULUNG_DB.DBT_SCHULUNG.STG_NATION where n_name like 'G%';

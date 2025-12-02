@@ -18,3 +18,7 @@ snapshot-paths:
 models:
   dbtschulung:
     +materialized: table
+
+# globale Defaults
+vars:
+  country_default: 'GERMANY'
